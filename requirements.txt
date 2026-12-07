@@ -1,25 +1,21 @@
-
-# OpenStreetMap data extraction and network analysis
-osmnx
-
-# YAML configuration files
-PyYAML
+# Dashboard framework
+streamlit
 
 # Data manipulation
 pandas
 numpy
 
-# Geospatial data processing
+# Geospatial processing
 geopandas
 shapely
+pyogrio
+
+# Interactive maps
+folium
+streamlit-folium
 
 # Data visualization
-matplotlib
-seaborn
+plotly
 
-# Web scraping and HTTP requests
-beautifulsoup4
-requests
-
-# Jupyter notebooks
-jupyter
+# Excel support
+openpyxl
