@@ -181,26 +181,113 @@ def load_data(source) -> pd.DataFrame:
     return df.sort_values(["niveau", "territoire", "reference_year"]).reset_index(drop=True)
 
 
+
 @st.cache_data(show_spinner=False)
 def load_projection(source) -> pd.DataFrame:
-    """Projection démographique : index = année, colonnes = territoires (région incluse)."""
-    raw = pd.read_excel(source, header=None)
-    is_hdr = raw.apply(lambda r: r.astype(str).str.strip().str.lower().eq("region").any(), axis=1)
-    h = is_hdr.idxmax()
-    header = raw.loc[h].astype(str).str.strip().str.lower()
-    reg_pos = int(np.where(header.values == "region")[0][0])
-    year_pos = max(reg_pos - 1, 0)
-    body = raw.loc[h + 1:].copy()
-    years = pd.to_numeric(body.iloc[:, year_pos], errors="coerce")
-    body = body[years.between(1900, 2200)]
+    """
+    Charge les projections démographiques.
+    Index : année
+    Colonnes : région et provinces.
+    """
+
+    raw = pd.read_excel(source, header=None, dtype=object)
+
+    # Normalisation des cellules utilisées comme en-têtes
+    def normalize_header(value):
+        if pd.isna(value):
+            return ""
+        return str(value).strip().lower().replace("\u00a0", " ")
+
+    # Recherche de la ligne contenant l'en-tête "region"
+    header_mask = raw.apply(
+        lambda row: row.map(normalize_header).eq("region").any(),
+        axis=1
+    )
+
+    if not header_mask.any():
+        raise ValueError(
+            "Impossible de trouver la colonne 'region' "
+            "dans le fichier de projection."
+        )
+
+    header_row = header_mask[header_mask].index[0]
+
+    header = raw.loc[header_row].map(normalize_header)
+
+    # Position de la colonne région
+    region_positions = np.where(header.values == "region")[0]
+
+    if len(region_positions) == 0:
+        raise ValueError("Colonne 'region' introuvable.")
+
+    region_pos = int(region_positions[0])
+
+    # L'année doit se trouver juste avant la région
+    year_pos = region_pos - 1
+
+    if year_pos < 0:
+        raise ValueError("Colonne année introuvable.")
+
+    # Extraction des données après l'en-tête
+    body = raw.iloc[header_row + 1:].copy()
+
+    # Conversion des années
+    years = pd.to_numeric(
+        body.iloc[:, year_pos].astype(str).str.replace(",", ".", regex=False),
+        errors="coerce"
+    )
+
+    valid = years.between(1900, 2200)
+
+    body = body.loc[valid].copy()
+    years = years.loc[valid].astype(int)
+
+    if body.empty:
+        raise ValueError("Aucune année valide dans le fichier.")
+
+    # Conversion des valeurs numériques
+    def to_numeric(series):
+        return pd.to_numeric(
+            series.astype(str)
+                  .str.strip()
+                  .str.replace("\u00a0", "", regex=False)
+                  .str.replace(" ", "", regex=False)
+                  .str.replace(",", ".", regex=False),
+            errors="coerce"
+        )
+
     out = {}
-    for pos in range(reg_pos, raw.shape[1]):
+
+    for pos in range(region_pos, raw.shape[1]):
+
         key = header.iloc[pos]
+
         if key in PROJ_NAMES:
-            out[PROJ_NAMES[key]] = pd.to_numeric(body.iloc[:, pos], errors="coerce").values
-    proj = pd.DataFrame(out, index=pd.to_numeric(body.iloc[:, year_pos]).astype(int).values)
+            territory = PROJ_NAMES[key]
+            out[territory] = to_numeric(body.iloc[:, pos]).values
+
+    # Vérification des territoires attendus
+    expected = set(PROJ_NAMES.values())
+    missing = expected - set(out.keys())
+
+    if missing:
+        raise ValueError(
+            f"Territoires absents du fichier de projection : {missing}"
+        )
+
+    # Construction du tableau final
+    proj = pd.DataFrame(out, index=years.values)
+
     proj.index.name = "Année"
-    return proj.dropna(how="all").sort_index()
+
+    # Suppression des lignes entièrement vides
+    proj = proj.dropna(how="all").sort_index()
+
+    # Vérification des années dupliquées
+    if proj.index.duplicated().any():
+        raise ValueError("Certaines années apparaissent plusieurs fois.")
+
+    return proj
 
 
 def density(ratio, per: int = 10_000):
@@ -332,8 +419,10 @@ else:
 
 if uploaded_proj is not None:
     proj = load_projection(uploaded_proj)
+
 elif PROJ_FILE.exists():
     proj = load_projection(PROJ_FILE)
+
 else:
     proj = pd.DataFrame()
 
