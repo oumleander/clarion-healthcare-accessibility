@@ -1288,37 +1288,48 @@ st.caption(
     "Tous les ratios sont des « habitants par unité » : **plus la valeur est faible, meilleure est l'offre**."
 )
 
-total_population = origins["_population"].sum()
 
-total_douars = (
-    origins["_douar_id"].nunique()
-    if "_douar_id" in origins.columns
-    else len(origins)
+# ============================================================
+# INDICATEURS REGIONAUX — KPI PRINCIPAUX
+# ============================================================
+
+m1, m2, m3, m4, m5 = st.columns(5)
+
+
+def kpi(col_widget, title, col, inverse=True, is_pop=False):
+    val = reg.get(col, np.nan)
+    delta = None
+
+    if reg_prev is not None and pd.notna(val) and pd.notna(reg_prev.get(col, np.nan)):
+        delta = f"{(val / reg_prev[col] - 1) * 100:+.1f} % vs {prev_year}"
+
+    col_widget.metric(
+        title,
+        fmt(val),
+        delta=delta,
+        delta_color="off" if is_pop else ("inverse" if inverse else "normal"),
+    )
+
+
+kpi(m1, "Population régionale", POP, is_pop=True)
+
+taux_urb = (
+    reg.get(POP_U, np.nan) / reg.get(POP, np.nan) * 100
+    if len(reg) else np.nan
 )
-
-total_facilities = len(healthcare)
-
-m1, m2, m3, m4 = st.columns(4)
-
-m1.metric(
-    "Population représentée",
-    fmt_spatial(total_population, 0),
-)
-
 m2.metric(
-    "Douars cartographiés",
-    fmt_spatial(total_douars, 0),
+    "Taux d'urbanisation",
+    f"{taux_urb:.1f} %" if pd.notna(taux_urb) else "n.d."
 )
 
-m3.metric(
-    "Établissements de santé",
-    fmt_spatial(total_facilities, 0),
-)
+kpi(m3, "Hab. par médecin (Public + Privé)",
+    "Ratio Habitants par medecin (Public + Privé)")
 
-m4.metric(
-    "Sites optimaux exportés",
-    len(optimal_sites),
-)
+kpi(m4, "Hab. par lit hospitalier",
+    "Ratio Habitants par lit hospitalier (Public + Privé)")
+
+kpi(m5, "Hab. par ESSP",
+    "Ratio Habitants par ESSP (Total)")
 
 
 tabs = st.tabs(
@@ -1742,25 +1753,6 @@ with tabs[6]:
 
 with tabs[0]:
     c1, c2, c3, c4, c5 = st.columns(5)
-
-    def kpi(col_widget, title, col, inverse=True, is_pop=False):
-        val = reg.get(col, np.nan)
-        delta = None
-        if reg_prev is not None and pd.notna(val) and pd.notna(reg_prev.get(col, np.nan)):
-            delta = f"{(val / reg_prev[col] - 1) * 100:+.1f} % vs {prev_year}"
-        col_widget.metric(
-            title,
-            fmt(val),
-            delta=delta,
-            delta_color="off" if is_pop else ("inverse" if inverse else "normal"),
-        )
-
-    kpi(c1, "Population régionale", POP, is_pop=True)
-    taux_urb = reg.get(POP_U, np.nan) / reg.get(POP, np.nan) * 100 if len(reg) else np.nan
-    c2.metric("Taux d'urbanisation", f"{taux_urb:.1f} %" if pd.notna(taux_urb) else "n.d.")
-    kpi(c3, "Hab. par médecin (Public + Privé)", "Ratio Habitants par medecin (Public + Privé)")
-    kpi(c4, "Hab. par lit hospitalier", "Ratio Habitants par lit hospitalier (Public + Privé)")
-    kpi(c5, "Hab. par ESSP", "Ratio Habitants par ESSP (Total)")
 
     st.markdown("#### Densité de professionnels : médecins + infirmiers pour 10 000 habitants")
     dens_pro = (
