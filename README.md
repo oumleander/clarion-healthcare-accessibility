@@ -1,4 +1,4 @@
-# ATRIUM
+# Clarion
 
 ### Analyse territoriale des ressources sanitaires et de l'accessibilité aux soins dans la région Tanger-Tétouan-Al Hoceima
 
@@ -6,7 +6,7 @@
 
 ## 1. Présentation du projet
 
-**Atrium** est un projet d'analyse de données territoriales développé dans le cadre du **Datathon – Forum national Data-Territoires 2026**.
+**Clarion** est un projet d'analyse de données territoriales développé dans le cadre du **Datathon – Forum national Data-Territoires 2026**.
 
 Il vise à étudier la répartition des ressources sanitaires dans la région Tanger-Tétouan-Al Hoceima (TTA), au Maroc, et à évaluer dans quelle mesure cette répartition répond aux besoins de la population.
 
@@ -43,7 +43,7 @@ L'échelle communale sera privilégiée lorsque les données disponibles le perm
 
 ## 4. Sources de données
 
-Atrium repose sur le croisement de plusieurs sources complémentaires.
+Clarion repose sur le croisement de plusieurs sources complémentaires.
 
 | Source                                        | Données recherchées                                                                                     | Utilisation                                |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
@@ -164,7 +164,7 @@ Les indicateurs statistiques et géographiques constituent des outils d'aide à 
 
 ## 9. Impact et utilité territoriale
 
-Atrium ambitionne de fournir des éléments d'aide à la décision aux collectivités territoriales, aux services sanitaires régionaux et aux acteurs impliqués dans la planification de l'offre de soins.
+Clarion ambitionne de fournir des éléments d'aide à la décision aux collectivités territoriales, aux services sanitaires régionaux et aux acteurs impliqués dans la planification de l'offre de soins.
 
 Les résultats pourront contribuer à :
 
