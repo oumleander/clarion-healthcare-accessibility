@@ -1,0 +1,25 @@
+
+# OpenStreetMap data extraction and network analysis
+osmnx
+
+# YAML configuration files
+PyYAML
+
+# Data manipulation
+pandas
+numpy
+
+# Geospatial data processing
+geopandas
+shapely
+
+# Data visualization
+matplotlib
+seaborn
+
+# Web scraping and HTTP requests
+beautifulsoup4
+requests
+
+# Jupyter notebooks
+jupyter

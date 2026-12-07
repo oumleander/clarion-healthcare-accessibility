@@ -1,0 +1,33 @@
+﻿province,radius_km,eligible_candidates,selected_site,selected_douar_code,additional_population_covered,population_reached_from_candidate_within_radius,reason
+الحسيمة,5,100,True,510915203002,4709.0,4709.0,maximum_additional_population_within_province
+الحسيمة,10,100,True,510915202010,8144.0,8144.0,maximum_additional_population_within_province
+الحسيمة,15,100,True,510915203001,13199.0,13199.0,maximum_additional_population_within_province
+الحسيمة,20,100,True,510915203001,19511.0,19511.0,maximum_additional_population_within_province
+العرائش,5,100,True,3310705207001,7062.0,7062.0,maximum_additional_population_within_province
+العرائش,10,100,True,3310705208001,16101.0,16101.0,maximum_additional_population_within_province
+العرائش,15,100,True,3311109202007,17662.0,20550.0,maximum_additional_population_within_province
+العرائش,20,100,True,3311107201001,15129.0,26186.0,maximum_additional_population_within_province
+المضيق - الفنيدق,5,6,True,5730107203001,935.0,935.0,maximum_additional_population_within_province
+المضيق - الفنيدق,10,6,True,5730107201004,1867.0,1867.0,maximum_additional_population_within_province
+المضيق - الفنيدق,15,6,True,5730107201004,1112.0,2278.0,maximum_additional_population_within_province
+المضيق - الفنيدق,20,6,False,,0.0,,no_candidate_adds_known_baseline_coverage
+تطوان,5,100,True,5710507201001,5672.0,5672.0,maximum_additional_population_within_province
+تطوان,10,100,True,5710501202001,8413.0,8413.0,maximum_additional_population_within_province
+تطوان,15,100,True,5710501202006,13677.0,14115.0,maximum_additional_population_within_province
+تطوان,20,100,True,5710501202005,10220.0,19527.0,maximum_additional_population_within_province
+شفشاون,5,100,True,1510507206001,5254.0,5254.0,maximum_additional_population_within_province
+شفشاون,10,100,True,1510507204002,9938.0,9938.0,maximum_additional_population_within_province
+شفشاون,15,100,True,1510507206001,20533.0,20533.0,maximum_additional_population_within_province
+شفشاون,20,100,True,1510507206001,33956.0,33956.0,maximum_additional_population_within_province
+طنجة - أصيلة,5,77,True,5110519202003,9598.0,9598.0,maximum_additional_population_within_province
+طنجة - أصيلة,10,77,True,5110315204003,7244.0,8817.0,maximum_additional_population_within_province
+طنجة - أصيلة,15,77,True,5110505201009,6068.0,14828.0,maximum_additional_population_within_province
+طنجة - أصيلة,20,77,True,5110507203002,3499.0,6922.0,maximum_additional_population_within_province
+فحص - انجرة,5,100,True,2270501202002,10582.0,10582.0,maximum_additional_population_within_province
+فحص - انجرة,10,100,True,2270509205002,14873.0,21173.0,maximum_additional_population_within_province
+فحص - انجرة,15,100,True,2270505201003,22310.0,23613.0,maximum_additional_population_within_province
+فحص - انجرة,20,100,True,2270505201001,22819.0,31590.0,maximum_additional_population_within_province
+وزان,5,14,True,4050903203003,3595.0,3595.0,maximum_additional_population_within_province
+وزان,10,14,True,4051107202002,1541.0,1541.0,maximum_additional_population_within_province
+وزان,15,14,True,4051107202002,1541.0,1541.0,maximum_additional_population_within_province
+وزان,20,14,True,4051107202002,1541.0,1541.0,maximum_additional_population_within_province
