@@ -449,6 +449,7 @@ p = prov_all.loc[prov_all.index.isin(sel_prov)]
 reg_rows = data[(data["niveau"] == "Région") & (data["reference_year"] == year)]
 reg = reg_rows.iloc[0] if len(reg_rows) else pd.Series(dtype=float)
 
+
 prev_years = [y for y in YEARS if y < year]
 prev_year = prev_years[-1] if prev_years else None
 reg_prev_rows = data[(data["niveau"] == "Région") & (data["reference_year"] == prev_year)]
